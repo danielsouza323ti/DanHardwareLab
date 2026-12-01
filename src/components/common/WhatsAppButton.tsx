@@ -20,9 +20,12 @@ const VARIANT_CLASSES: Record<
   NonNullable<WhatsAppButtonProps["variant"]>,
   string
 > = {
-  primary: "btn-primary",
-  success: "btn-success text-success-content",
-  outline: "btn-outline btn-primary",
+  primary:
+    "bg-primary text-primary-content border border-primary/80 hover:bg-accent hover:border-accent shadow-[0_8px_24px_-8px_rgba(212,154,106,0.5)]",
+  success:
+    "border border-emerald-500/35 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 hover:border-emerald-400/50",
+  outline:
+    "border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-primary-content hover:border-primary",
 };
 
 export function WhatsAppButton({
@@ -30,7 +33,7 @@ export function WhatsAppButton({
   message,
   phoneNumber,
   size = "md",
-  variant = "success",
+  variant = "primary",
   className = "",
 }: WhatsAppButtonProps) {
   return (
@@ -38,7 +41,7 @@ export function WhatsAppButton({
       href={buildWhatsAppUrl(message, phoneNumber)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`btn gap-2 ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`.trim()}
+      className={`btn gap-2 transition-all ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${className}`.trim()}
     >
       <WhatsAppIcon className="size-4 shrink-0" />
       <span>{label}</span>
