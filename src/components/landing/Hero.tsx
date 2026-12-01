@@ -1,4 +1,5 @@
 import { ArrowDown, Cpu, Gpu, ShieldCheck, Wrench } from "lucide-react";
+import { Reveal } from "@/components/common/Reveal";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 
 const WORKFLOW_STEPS = [
@@ -29,7 +30,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-base-300 bg-base-200/40 bg-lab-grid">
       <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20 lg:py-24 grid gap-10 lg:grid-cols-12 items-center">
-        <div className="lg:col-span-7 space-y-6">
+        <Reveal immediate className="lg:col-span-7 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-base-100/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary shadow-sm">
             <Gpu className="size-3.5" />
             <span>Assistência Técnica Especializada</span>
@@ -58,23 +59,26 @@ export function Hero() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-base-300/80">
-            {HERO_METRICS.map((metric) => (
-              <div
+            {HERO_METRICS.map((metric, metricIndex) => (
+              <Reveal
                 key={metric.value}
-                className="rounded-xl border border-base-300/80 bg-base-100/75 px-4 py-3"
+                immediate
+                delay={180 + metricIndex * 80}
               >
-                <div className="text-base font-bold text-primary tabular-nums">
-                  {metric.value}
+                <div className="h-full rounded-xl border border-base-300/80 bg-base-100/75 px-4 py-3">
+                  <div className="text-base font-bold text-primary tabular-nums">
+                    {metric.value}
+                  </div>
+                  <div className="text-xs text-base-content/70 mt-0.5">
+                    {metric.label}
+                  </div>
                 </div>
-                <div className="text-xs text-base-content/70 mt-0.5">
-                  {metric.label}
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-5">
+        <Reveal immediate delay={140} className="lg:col-span-5">
           <div className="rounded-2xl border border-primary/30 bg-base-100/95 shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between border-b border-base-300 bg-base-200/90 px-5 py-3.5">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-base-content/85">
@@ -89,23 +93,26 @@ export function Hero() {
 
             <div className="p-5 sm:p-6 space-y-4">
               <div className="space-y-3">
-                {WORKFLOW_STEPS.map((item) => (
-                  <div
+                {WORKFLOW_STEPS.map((item, stepIndex) => (
+                  <Reveal
                     key={item.step}
-                    className="flex items-start gap-3.5 rounded-xl border border-base-300/80 bg-base-200/50 p-3.5"
+                    immediate
+                    delay={220 + stepIndex * 100}
                   >
-                    <span className="font-mono text-xs font-bold text-primary bg-primary/15 border border-primary/30 rounded-lg px-2 py-1 shrink-0 tabular-nums">
-                      {item.step}
-                    </span>
-                    <div>
-                      <h2 className="text-sm font-semibold text-base-content">
-                        {item.title}
-                      </h2>
-                      <p className="text-xs text-base-content/70 mt-1 leading-relaxed">
-                        {item.detail}
-                      </p>
+                    <div className="flex items-start gap-3.5 rounded-xl border border-base-300/80 bg-base-200/50 p-3.5">
+                      <span className="font-mono text-xs font-bold text-primary bg-primary/15 border border-primary/30 rounded-lg px-2 py-1 shrink-0 tabular-nums">
+                        {item.step}
+                      </span>
+                      <div>
+                        <h2 className="text-sm font-semibold text-base-content">
+                          {item.title}
+                        </h2>
+                        <p className="text-xs text-base-content/70 mt-1 leading-relaxed">
+                          {item.detail}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
 
@@ -118,7 +125,7 @@ export function Hero() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

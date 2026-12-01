@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Info, RotateCcw } from "lucide-react";
+import { Reveal } from "@/components/common/Reveal";
 import { Searchbar } from "@/components/common/Searchbar";
 import { SectionHeader } from "@/components/common/SectionHeader";
 import { Table } from "@/components/common/Table";
@@ -48,13 +49,16 @@ export function PricingSection() {
       className="py-16 sm:py-22 bg-base-200/40 border-t border-base-300"
     >
       <div className="max-w-6xl mx-auto px-4 space-y-6">
-        <SectionHeader
-          badge="Tabela de Preços"
-          title="Serviços e valores iniciais"
-          subtitle="Filtre por categoria ou busque pelo serviço desejado para conferir os valores iniciais de mão de obra."
-        />
+        <Reveal>
+          <SectionHeader
+            badge="Tabela de Preços"
+            title="Serviços e valores iniciais"
+            subtitle="Filtre por categoria ou busque pelo serviço desejado para conferir os valores iniciais de mão de obra."
+          />
+        </Reveal>
 
-        <div className="rounded-2xl border border-base-300 bg-base-100/90 p-4 sm:p-5 space-y-4 shadow-sm">
+        <Reveal delay={80}>
+          <div className="rounded-2xl border border-base-300 bg-base-100/90 p-4 sm:p-5 space-y-4 shadow-sm">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {FILTER_OPTIONS.map((category) => {
@@ -100,17 +104,20 @@ export function PricingSection() {
               </button>
             )}
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         <Table
           services={filteredServices}
           onResetFilters={hasActiveFilters ? handleResetFilters : undefined}
         />
 
-        <div className="flex items-start gap-3 rounded-xl border border-base-300 bg-base-100/90 p-4 text-sm text-base-content/75">
-          <Info className="size-4 text-primary shrink-0 mt-0.5" />
-          <span>{PRICING_DISCLAIMER}</span>
-        </div>
+        <Reveal delay={100}>
+          <div className="flex items-start gap-3 rounded-xl border border-base-300 bg-base-100/90 p-4 text-sm text-base-content/75">
+            <Info className="size-4 text-primary shrink-0 mt-0.5" />
+            <span>{PRICING_DISCLAIMER}</span>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

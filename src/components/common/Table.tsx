@@ -1,7 +1,9 @@
 import { Fragment } from "react";
 import { RotateCcw, SearchX, Sparkles } from "lucide-react";
+import { Reveal } from "@/components/common/Reveal";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { SERVICE_CATEGORIES } from "@/data/services";
+import { useReveal } from "@/hooks/useReveal";
 import type { Service, ServiceCategoryGroup } from "@/types/service";
 import { buildWhatsAppUrl } from "@/utils/whatsapp";
 
@@ -62,6 +64,90 @@ function QuoteLink({
   );
 }
 
+function DesktopCategoryRow({ group }: { group: ServiceCategoryGroup }) {
+  const { ref, isVisible } = useReveal<HTMLTableRowElement>({
+    threshold: 0.1,
+    rootMargin: "0px 0px -36px 0px",
+  });
+
+  return (
+    <tr
+      ref={ref}
+      className={`bg-base-200/65 border-y border-base-300/80 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+        isVisible ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <td colSpan={4} className="py-2.5 px-6">
+        <div
+          className={`flex items-center justify-between transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none ${
+            isVisible ? "translate-y-0" : "translate-y-3"
+          }`}
+        >
+          <span className="font-bold text-xs uppercase tracking-widest text-primary">
+            {group.category}
+          </span>
+          <span className="text-[11px] text-base-content/55 tabular-nums">
+            {group.services.length}{" "}
+            {group.services.length === 1 ? "serviço" : "serviços"}
+          </span>
+        </div>
+      </td>
+    </tr>
+  );
+}
+
+function DesktopServiceRow({
+  service,
+  index,
+}: {
+  service: Service;
+  index: number;
+}) {
+  const { ref, isVisible } = useReveal<HTMLTableRowElement>({
+    threshold: 0.1,
+    rootMargin: "0px 0px -36px 0px",
+  });
+  const delayStyle = { transitionDelay: `${Math.min(index * 35, 140)}ms` };
+  const cellMotionClass = `transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none ${
+    isVisible ? "translate-y-0" : "translate-y-3"
+  }`;
+
+  return (
+    <tr
+      ref={ref}
+      style={delayStyle}
+      className={`border-b border-base-300/60 last:border-b-0 transition-[opacity,background-color] duration-500 ease-out motion-reduce:transition-none ${
+        isVisible ? "opacity-100" : "opacity-0"
+      } ${
+        service.isRecommended
+          ? "bg-primary/5 hover:bg-primary/10"
+          : "hover:bg-base-200/45"
+      }`}
+    >
+      <td className="py-4 pl-6 font-medium text-base-content">
+        <div style={delayStyle} className={cellMotionClass}>
+          <ServiceTitle service={service} />
+        </div>
+      </td>
+      <td className="py-4 font-bold whitespace-nowrap text-base-content tabular-nums">
+        <div style={delayStyle} className={cellMotionClass}>
+          {BRL_FORMATTER.format(service.startingPrice)}
+        </div>
+      </td>
+      <td className="py-4 text-sm text-base-content/70">
+        <div style={delayStyle} className={cellMotionClass}>
+          {service.observation ?? "—"}
+        </div>
+      </td>
+      <td className="py-4 pr-6 text-right">
+        <div style={delayStyle} className={cellMotionClass}>
+          <QuoteLink serviceName={service.name} size="xs" />
+        </div>
+      </td>
+    </tr>
+  );
+}
+
 interface TableProps {
   services: Service[];
   onResetFilters?: () => void;
@@ -104,50 +190,56 @@ export function Table({ services, onResetFilters }: TableProps) {
       <div className="space-y-6 md:hidden">
         {groups.map((group) => (
           <div key={group.category} className="space-y-3">
-            <div className="flex items-center justify-between px-1">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-primary">
-                {group.category}
-              </h3>
-              <span className="text-xs text-base-content/55 tabular-nums">
-                {group.services.length}{" "}
-                {group.services.length === 1 ? "serviço" : "serviços"}
-              </span>
-            </div>
+            <Reveal>
+              <div className="flex items-center justify-between px-1">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-primary">
+                  {group.category}
+                </h3>
+                <span className="text-xs text-base-content/55 tabular-nums">
+                  {group.services.length}{" "}
+                  {group.services.length === 1 ? "serviço" : "serviços"}
+                </span>
+              </div>
+            </Reveal>
 
             <div className="space-y-3">
-              {group.services.map((service) => (
-                <article
+              {group.services.map((service, serviceIndex) => (
+                <Reveal
                   key={service.id}
-                  className={`rounded-2xl border p-4 space-y-3 transition-colors ${
-                    service.isRecommended
-                      ? "border-primary/45 bg-primary/5"
-                      : "border-base-300 bg-base-100"
-                  }`}
+                  delay={Math.min(serviceIndex * 45, 135)}
                 >
-                  <div className="space-y-1.5">
-                    <div className="font-semibold text-base-content">
-                      <ServiceTitle service={service} />
-                    </div>
-                    {service.observation && (
-                      <p className="text-xs text-base-content/70 leading-relaxed">
-                        {service.observation}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-base-300/75">
-                    <div>
-                      <span className="block text-[11px] uppercase tracking-wider text-base-content/55">
-                        A partir de
-                      </span>
-                      <span className="text-lg font-bold text-base-content tabular-nums">
-                        {BRL_FORMATTER.format(service.startingPrice)}
-                      </span>
+                  <article
+                    className={`rounded-2xl border p-4 space-y-3 transition-colors ${
+                      service.isRecommended
+                        ? "border-primary/45 bg-primary/5"
+                        : "border-base-300 bg-base-100"
+                    }`}
+                  >
+                    <div className="space-y-1.5">
+                      <div className="font-semibold text-base-content">
+                        <ServiceTitle service={service} />
+                      </div>
+                      {service.observation && (
+                        <p className="text-xs text-base-content/70 leading-relaxed">
+                          {service.observation}
+                        </p>
+                      )}
                     </div>
 
-                    <QuoteLink serviceName={service.name} size="sm" />
-                  </div>
-                </article>
+                    <div className="flex items-center justify-between gap-3 pt-3 border-t border-base-300/75">
+                      <div>
+                        <span className="block text-[11px] uppercase tracking-wider text-base-content/55">
+                          A partir de
+                        </span>
+                        <span className="text-lg font-bold text-base-content tabular-nums">
+                          {BRL_FORMATTER.format(service.startingPrice)}
+                        </span>
+                      </div>
+
+                      <QuoteLink serviceName={service.name} size="sm" />
+                    </div>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -168,41 +260,13 @@ export function Table({ services, onResetFilters }: TableProps) {
           <tbody>
             {groups.map((group) => (
               <Fragment key={group.category}>
-                <tr className="bg-base-200/65 border-y border-base-300/80">
-                  <td colSpan={4} className="py-2.5 px-6">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs uppercase tracking-widest text-primary">
-                        {group.category}
-                      </span>
-                      <span className="text-[11px] text-base-content/55 tabular-nums">
-                        {group.services.length}{" "}
-                        {group.services.length === 1 ? "serviço" : "serviços"}
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-                {group.services.map((service) => (
-                  <tr
+                <DesktopCategoryRow group={group} />
+                {group.services.map((service, serviceIndex) => (
+                  <DesktopServiceRow
                     key={service.id}
-                    className={`border-b border-base-300/60 last:border-b-0 transition-colors ${
-                      service.isRecommended
-                        ? "bg-primary/5 hover:bg-primary/10"
-                        : "hover:bg-base-200/45"
-                    }`}
-                  >
-                    <td className="py-4 pl-6 font-medium text-base-content">
-                      <ServiceTitle service={service} />
-                    </td>
-                    <td className="py-4 font-bold whitespace-nowrap text-base-content tabular-nums">
-                      {BRL_FORMATTER.format(service.startingPrice)}
-                    </td>
-                    <td className="py-4 text-sm text-base-content/70">
-                      {service.observation ?? "—"}
-                    </td>
-                    <td className="py-4 pr-6 text-right">
-                      <QuoteLink serviceName={service.name} size="xs" />
-                    </td>
-                  </tr>
+                    service={service}
+                    index={serviceIndex}
+                  />
                 ))}
               </Fragment>
             ))}

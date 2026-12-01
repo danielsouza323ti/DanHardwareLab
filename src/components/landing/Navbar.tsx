@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Gpu, Menu } from "lucide-react";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 
@@ -8,6 +9,45 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    function updateProgress() {
+      rafId = 0;
+      const bar = progressRef.current;
+      if (!bar) return;
+
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    }
+
+    function handleScroll() {
+      if (rafId !== 0) return;
+      rafId = requestAnimationFrame(updateProgress);
+    }
+
+    updateProgress();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafId !== 0) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  function closeMobileDropdown() {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  }
+
   return (
     <header className="sticky top-0 z-30 border-b border-base-300/90 bg-base-100/85 backdrop-blur-md">
       <div className="navbar max-w-6xl mx-auto px-4 min-h-16">
@@ -27,7 +67,11 @@ export function Navbar() {
             >
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="font-medium py-2">
+                  <a
+                    href={link.href}
+                    onClick={closeMobileDropdown}
+                    className="font-medium py-2"
+                  >
                     {link.label}
                   </a>
                 </li>
@@ -69,6 +113,17 @@ export function Navbar() {
         <div className="navbar-end">
           <WhatsAppButton label="Orçamento" size="sm" variant="outline" />
         </div>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-transparent overflow-hidden"
+      >
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-primary via-accent to-primary/70 transition-transform duration-75 ease-out motion-reduce:hidden"
+          style={{ transform: "scaleX(0)" }}
+        />
       </div>
     </header>
   );
