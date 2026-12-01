@@ -1,4 +1,4 @@
-import { ArrowDown, Cpu, Gpu, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowDown, Cpu, ShieldCheck, Wrench } from "lucide-react";
 import { Reveal } from "@/components/common/Reveal";
 import { WhatsAppButton } from "@/components/common/WhatsAppButton";
 
@@ -20,7 +20,7 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-const HERO_METRICS = [
+const HERO_HIGHLIGHTS = [
   { value: "R$ 20", label: "Diagnóstico abatido no reparo" },
   { value: "5 áreas", label: "Hardware, PC gamer e software" },
   { value: "A domicílio", label: "Opção de visita técnica" },
@@ -29,19 +29,14 @@ const HERO_METRICS = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-base-300 bg-base-200/40 bg-lab-grid">
-      <div className="max-w-6xl mx-auto px-4 py-14 sm:py-20 lg:py-24 grid gap-10 lg:grid-cols-12 items-center">
+      <div className="max-w-6xl mx-auto px-4 py-16 sm:py-22 lg:py-26 grid gap-12 lg:grid-cols-12 items-center">
         <Reveal immediate className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-base-100/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary shadow-sm">
-            <Gpu className="size-3.5" />
-            <span>Assistência Técnica Especializada</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-base-content leading-[1.12]">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.03em] text-base-content leading-[1.08] text-balance">
             Manutenção, upgrades e montagem de PC{" "}
             <span className="text-primary">com precisão técnica.</span>
           </h1>
 
-          <p className="text-base sm:text-lg text-base-content/75 max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-base-content/75 max-w-[62ch] leading-relaxed">
             Cuidamos do seu desktop ou notebook com valores transparentes desde o
             primeiro contato, limpeza preventiva completa, montagem organizada e
             suporte de software.
@@ -51,78 +46,73 @@ export function Hero() {
             <WhatsAppButton label="Solicitar orçamento" size="lg" />
             <a
               href="#precos"
-              className="btn btn-outline btn-lg border-base-300 bg-base-100/70 hover:border-primary/60 hover:bg-base-200 gap-2"
+              className="btn btn-outline btn-lg border-base-300 bg-base-100/80 hover:border-primary/60 hover:bg-base-200 gap-2"
             >
               <span>Ver tabela de preços</span>
               <ArrowDown className="size-4" />
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-base-300/80">
-            {HERO_METRICS.map((metric, metricIndex) => (
-              <Reveal
-                key={metric.value}
-                immediate
-                delay={180 + metricIndex * 80}
+          <dl className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-base-300 pt-6 mt-2 border-t border-base-300">
+            {HERO_HIGHLIGHTS.map((item, index) => (
+              <div
+                key={item.value}
+                className={
+                  index === 0
+                    ? "pb-3 sm:pb-0 sm:pr-5"
+                    : index === HERO_HIGHLIGHTS.length - 1
+                      ? "pt-3 sm:pt-0 sm:pl-5"
+                      : "py-3 sm:py-0 sm:px-5"
+                }
               >
-                <div className="h-full rounded-xl border border-base-300/80 bg-base-100/75 px-4 py-3">
-                  <div className="text-base font-bold text-primary tabular-nums">
-                    {metric.value}
-                  </div>
-                  <div className="text-xs text-base-content/70 mt-0.5">
-                    {metric.label}
-                  </div>
-                </div>
-              </Reveal>
+                <dt className="font-display text-lg font-bold text-primary tabular-nums">
+                  {item.value}
+                </dt>
+                <dd className="text-xs text-base-content/70 mt-0.5 leading-snug">
+                  {item.label}
+                </dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </Reveal>
 
-        <Reveal immediate delay={140} className="lg:col-span-5">
-          <div className="rounded-2xl border border-primary/30 bg-base-100/95 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-base-300 bg-base-200/90 px-5 py-3.5">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-base-content/85">
+        <Reveal immediate delay={120} className="lg:col-span-5">
+          <div className="rounded-2xl border border-base-300 bg-base-100 shadow-xl overflow-hidden">
+            <div className="flex items-center justify-between border-b border-base-300 bg-base-200/80 px-5 py-3.5">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-base-content/90">
                 <Cpu className="size-4 text-primary" />
                 <span>Protocolo de Bancada</span>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-primary/90">
-                <span className="size-2 rounded-full bg-primary animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-primary">
+                <span className="size-2 rounded-full bg-primary" />
                 Atendimento direto
               </span>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-4">
-              <div className="space-y-3">
-                {WORKFLOW_STEPS.map((item, stepIndex) => (
-                  <Reveal
-                    key={item.step}
-                    immediate
-                    delay={220 + stepIndex * 100}
-                  >
-                    <div className="flex items-start gap-3.5 rounded-xl border border-base-300/80 bg-base-200/50 p-3.5">
-                      <span className="font-mono text-xs font-bold text-primary bg-primary/15 border border-primary/30 rounded-lg px-2 py-1 shrink-0 tabular-nums">
-                        {item.step}
-                      </span>
-                      <div>
-                        <h2 className="text-sm font-semibold text-base-content">
-                          {item.title}
-                        </h2>
-                        <p className="text-xs text-base-content/70 mt-1 leading-relaxed">
-                          {item.detail}
-                        </p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
+            <ol className="divide-y divide-base-300 px-5 sm:px-6">
+              {WORKFLOW_STEPS.map((item) => (
+                <li key={item.step} className="flex items-start gap-4 py-4">
+                  <span className="font-mono text-xs font-bold text-primary bg-primary/12 border border-primary/30 rounded-md px-2 py-1 shrink-0 tabular-nums mt-0.5">
+                    {item.step}
+                  </span>
+                  <div className="space-y-1">
+                    <p className="font-display text-sm font-bold text-base-content">
+                      {item.title}
+                    </p>
+                    <p className="text-xs text-base-content/70 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/10 px-4 py-3 text-xs">
-                <div className="flex items-center gap-2 text-base-content/90 font-medium">
-                  <ShieldCheck className="size-4 text-primary shrink-0" />
-                  <span>Garantia de orçamento transparente antes do serviço</span>
-                </div>
-                <Wrench className="size-4 text-primary/80 shrink-0 hidden sm:block" />
+            <div className="flex items-center justify-between gap-3 border-t border-base-300 bg-base-200/60 px-5 py-3 text-xs text-base-content/85">
+              <div className="flex items-center gap-2 font-medium">
+                <ShieldCheck className="size-4 text-primary shrink-0" />
+                <span>Orçamento aprovado antes de qualquer execução</span>
               </div>
+              <Wrench className="size-4 text-primary/75 shrink-0 hidden sm:block" />
             </div>
           </div>
         </Reveal>

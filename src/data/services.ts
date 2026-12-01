@@ -107,12 +107,7 @@ export const SERVICES: Service[] = [
     category: "Software",
     startingPrice: 120,
   },
-  {
-    id: "remocao-virus-malware",
-    name: "Remoção de vírus/malware",
-    category: "Software",
-    startingPrice: 80,
-  },
+  
   {
     id: "instalacao-programas",
     name: "Instalação de programas",
