@@ -87,8 +87,8 @@ export function Navbar() {
               <Gpu className="size-5" />
             </span>
             <span className="flex flex-col leading-none">
-              <span>Dan Hardware Lab</span>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-primary/80 hidden sm:block mt-0.5">
+              <span className="font-display">Dan Hardware Lab</span>
+              <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-primary/80 hidden sm:block mt-0.5">
                 Bancada Técnica
               </span>
             </span>
