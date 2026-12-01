@@ -23,13 +23,21 @@
 html {
   scroll-behavior: smooth;
   background-color: #090706;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background-color: #090706;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 ::selection {
